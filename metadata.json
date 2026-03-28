@@ -1,0 +1,5 @@
+{
+  "name": "水電費帳單管理系統",
+  "description": "上傳水電費帳單PDF，自動OCR辨識度數與金額，並提供年度趨勢圖表分析。",
+  "requestFramePermissions": []
+}

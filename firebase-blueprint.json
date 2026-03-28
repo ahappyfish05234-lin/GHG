@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Bill": {
+      "title": "Bill Record",
+      "description": "A record of a utility bill (water or electricity).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID who owns this record." },
+        "type": { "type": "string", "enum": ["water", "electricity"], "description": "The type of utility." },
+        "year": { "type": "number", "description": "The billing year." },
+        "month": { "type": "number", "description": "The billing month." },
+        "usage": { "type": "number", "description": "The amount of units used (e.g., kWh or m3)." },
+        "amount": { "type": "number", "description": "The total amount to pay." },
+        "fileName": { "type": "string", "description": "The name of the uploaded PDF file." },
+        "uploadedAt": { "type": "number", "description": "Timestamp of when the record was created." }
+      },
+      "required": ["uid", "type", "year", "month", "usage", "amount", "fileName", "uploadedAt"]
+    }
+  },
+  "firestore": {
+    "/bills/{billId}": {
+      "schema": "Bill",
+      "description": "Collection of utility bill records."
+    }
+  }
+}
